@@ -1,5 +1,17 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
+// nuxt.config.ts
+import { defineNuxtConfig } from 'nuxt/config'
+
 export default defineNuxtConfig({
-  compatibilityDate: '2025-07-15',
-  devtools: { enabled: true }
+  build: {
+    transpile: ['vuetify'],
+  },
+  css: [
+    'vuetify/styles',
+    '@mdi/font/css/materialdesignicons.css'
+  ],
+  vite: {
+    define: {
+      'process.env.DEBUG': false,
+    },
+  },
 })

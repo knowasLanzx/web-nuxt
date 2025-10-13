@@ -1,10 +1,11 @@
-import '@mdi/fonts/css/materialdesignicons.css'
-import 'veutify/styles'
 import { createVuetify } from 'vuetify'
+import * as components from 'vuetify/components'
+import * as directives from 'vuetify/directives'
 
-export default defineNuxtPlugin((nuxtApp)) => {
-    const vuetify = createVuetify({
-        //
-    })
-    useNuxtApp.vueApp.use(vuetify)
-}
+export default defineNuxtPlugin((nuxtApp) => {
+  const vuetify = createVuetify({
+    components,
+    directives,
+  })
+  nuxtApp.vueApp.use(vuetify)
+})
