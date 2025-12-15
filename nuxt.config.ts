@@ -14,4 +14,9 @@ export default defineNuxtConfig({
       'process.env.DEBUG': false,
     },
   },
+  runtimeConfig: {
+    public: {
+      strapiUrl: import.meta.env.NUXT_PUBLIC_STRAPI_URL,
+    },
+  },
 })

@@ -1,61 +1,97 @@
-+<template>
+<template>
   <v-app>
-<v-navigation-drawer v-model="drawer" permanent>
-  <v-list>
-    <v-list-item
-      prepend-avatar="https://randomuser.me/api/portraits/men/85.jpeg"
-      subtitle="tadeo charles lawrence i"
-      title="SNC Student"
-    ></v-list-item>
 
-  </v-list>
-  <v-divider></v-divider>
-  <v-list density="compact" nav>
+    <!-- HIDE SIDEBAR + APP BAR ON LOGIN PAGE -->
+    <template v-if="!isLoginPage">
 
+      <!-- SIDEBAR -->
+      <v-navigation-drawer
+        v-model="drawer"
+        permanent
+        color="grey-lighten-4"
+        width="260"
+      >
+        <!-- USER INFO -->
+        <v-list class="pa-4">
+          <v-list-item
+            prepend-avatar="https://randomuser.me/api/portraits/men/85.jpeg"
+            title="SNC Student"
+            subtitle="Charles & Nathaniel"
+          />
+        </v-list>
 
-    <v-list-item
-    prepend-icon="mdi-store"
-    title="Inventory"
-    value="shared"
-    to="/inventory"
-    ></v-list-item>
+        <v-divider />
 
-    <v-list-item
-    prepend-icon="mdi-shape"
-    title="categories"
-    value="starred"
-    to="/categories"
-    ></v-list-item>
+        <!-- MENU -->
+        <v-list density="comfortable" nav class="mt-2">
+          <v-list-item
+            prepend-icon="mdi-view-dashboard"
+            title="Dashboard"
+            to="/dashboard"
+          />
+          <v-list-item
+            prepend-icon="mdi-account-group"
+            title="Employee"
+            to="/employee"
+          />
+          <v-list-item
+            prepend-icon="mdi-file-document"
+            title="Record"
+            to="/record"
+          />
+          <v-list-item
+            prepend-icon="mdi-alert-circle"
+            title="Report"
+            to="/report"
+          />
+          <v-list-item
+            prepend-icon="mdi-cube-outline"
+            title="Product"
+            to="/product"
+          />
+          <v-list-item
+            prepend-icon="mdi-cash-multiple"
+            title="Sales"
+            to="/sales"
+          />
 
-    <v-list-item
-    prepend-icon="mdi-truck"
-    title="Suppliers"
-    value="starred"
-    to="/suppliers"
-    ></v-list-item>
+        </v-list>
+      </v-navigation-drawer>
 
-  </v-list>
-
-</v-navigation-drawer>
-      <v-app-bar elevation="1">
-        <template v-slot:prepend>
-          <v-app-bar-nav-icon variant="text" @click.stop="drawer = !drawer"></v-app-bar-nav-icon>
+      <!-- TOP BAR -->
+      <v-app-bar
+        elevation="0"
+        color="white"
+        border
+      >
+        <template #prepend>
+          <v-app-bar-nav-icon @click="drawer = !drawer" />
         </template>
-        <v-app-bar-title>Application Bar</v-app-bar-title>
+
+        <v-app-bar-title class="font-weight-bold">
+          Employee Management System
+        </v-app-bar-title>
       </v-app-bar>
 
-      <v-main>
-        <v-container fluid>
-          <slot/>
-        </v-container>
-      </v-main>
+    </template>
+
+    <!-- PAGE CONTENT -->
+    <v-main class="bg-grey-lighten-5">
+      <v-container fluid class="pa-6">
+        <slot />
+      </v-container>
+    </v-main>
 
   </v-app>
 </template>
 
 <script setup>
-const drawer = ref(false)
-</script>
+import { ref, computed } from 'vue'
+import { useRoute } from 'vue-router'
 
-<style>
-</style>
+const drawer = ref(true)
+const route = useRoute()
+
+// CHECK IF CURRENT PAGE IS LOGIN PAGE
+const isLoginPage = computed(() => route.path === '/')
+</script>
